@@ -9,3 +9,12 @@ class SolarSystem:
     def showPlanets(self):
         for aPlanet in self.__planets:
             print(aPlanet)
+
+    def showPlanetsByDistance(self):
+        for aPlanet in sorted(
+            self.__planets,
+            key=lambda planet: planet.getDistance(),
+            reverse=True,
+        ):
+            print(aPlanet)
+        print(self.__theSun)

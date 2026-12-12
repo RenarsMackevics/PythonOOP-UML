@@ -20,7 +20,20 @@ class SolarSystem:
     def showPlanets(self):
         for aPlanet in self.__planets:
             print(aPlanet)
-            
+
+    def showPlanetsByDistance(self):
+        planets = sorted(
+            self.__planets,
+            key=lambda planet: math.hypot(
+                planet.getXPos() - self.__theSun.getXPos(),
+                planet.getYPos() - self.__theSun.getYPos(),
+            ),
+            reverse=True,
+        )
+        for aPlanet in planets:
+            print(aPlanet.getName())
+        print(self.__theSun.getName())
+
     def movePlanets(self):
         G = .1
         dt = .001
@@ -60,6 +73,9 @@ class Sun:
    def getMass(self):
        return self.__mass
 
+   def getName(self):
+       return self.__name
+
    #other methods as before
 
    def getXPos(self):
@@ -80,16 +96,24 @@ class Planet:
         self.__x = self.__distance
         self.__y = 0
         self.__color = iC
+        self.__moons = []
 
         self.__pTurtle = turtle.Turtle()
 
         self.__pTurtle.color(self.__color)
         self.__pTurtle.shape("circle")
+        self.__pTurtle.turtlesize(self.__radius / 50, self.__radius / 50)
 
         self.__pTurtle.up()
         self.__pTurtle.goto(self.__x,self.__y)
         self.__pTurtle.down()
 
+    def getName(self):
+        return self.__name
+
+    def addMoon(self, aMoon):
+        self.__moons.append(aMoon)
+        aMoon.moveAround(self.__x, self.__y)
 
     #other methods as before
 
@@ -103,6 +127,8 @@ class Planet:
         self.__x = newX
         self.__y = newY
         self.__pTurtle.goto(self.__x, self.__y)
+        for aMoon in self.__moons:
+            aMoon.moveAround(self.__x, self.__y)
 
     def getXVel(self):
         return self.__velX
@@ -116,6 +142,28 @@ class Planet:
     def setYVel(self, newVy):
         self.__velY = newVy 
 
+
+class Moon:
+    def __init__(self, iName, iRad, iDistance, iColor="gray"):
+        self.__name = iName
+        self.__distance = iDistance
+        self.__angle = 0
+        self.__angularStep = 0.05
+        self.__moonTurtle = turtle.Turtle()
+        self.__moonTurtle.color(iColor)
+        self.__moonTurtle.shape("circle")
+        self.__moonTurtle.turtlesize(iRad / 50, iRad / 50)
+        self.__moonTurtle.up()
+
+    def getName(self):
+        return self.__name
+
+    def moveAround(self, planetX, planetY):
+        moonX = planetX + self.__distance * math.cos(self.__angle)
+        moonY = planetY + self.__distance * math.sin(self.__angle)
+        self.__moonTurtle.goto(moonX, moonY)
+        self.__angle += self.__angularStep
+
 def createSSandAnimate():
    ss = SolarSystem(2, 2)
 
@@ -126,6 +174,7 @@ def createSSandAnimate():
    ss.addPlanet(m)
 
    m = Planet("Earth", 47.5, 5000, 0.3, 0, 2.0, "green")
+   m.addMoon(Moon("Moon", 6, 0.08))
    ss.addPlanet(m)
 
    m = Planet("Mars", 50, 9000, 0.5, 0, 1.63, "red")
@@ -133,6 +182,8 @@ def createSSandAnimate():
 
    m = Planet("Jupiter", 100, 49000, 0.7, 0, 1, "black")
    ss.addPlanet(m)
+
+   ss.showPlanetsByDistance()
 
    numTimePeriods = 2000
    for aMove in range(numTimePeriods):
