@@ -216,6 +216,9 @@ class Bear:
 
         self.__starveTick = 0
         self.__breedTick = 0
+        self.__energy = 100
+
+
 
     def setX(self, newX):
         self.__xPos = newX
@@ -244,6 +247,7 @@ class Bear:
         self.__xPos = newX
         self.__yPos = newY
         self.__turtle.goto(self.__xPos, self.__yPos)
+        self.__energy -= 1
 
     def tryToBreed(self):
         offsetList = [(-1,1), (0,1), (1,1),
@@ -264,6 +268,7 @@ class Bear:
            childThing = Bear()
            self.__world.addThing(childThing, nextX, nextY)
            self.__breedTick = 0     #reset breedTick
+           self.__energy -= 10  #breeding costs energy
 
     def tryToMove(self):
         offsetList = [(-1,1), (0,1), (1,1),
@@ -284,16 +289,26 @@ class Bear:
            self.move(nextX, nextY)
 
     def liveALittle(self):
-        self.__breedTick = self.__breedTick + 1
-        if self.__breedTick >= 8:  #if alive 8 or more ticks, breed
+        self.__breedTick += 1
+
+        if self.__breedTick >= 8:
             self.tryToBreed()
+
+        if self.__energy < 0:
+            self.__world.delThing(self)
+            return
 
         self.tryToEat()
 
-        if self.__starveTick == 10:  #if not eaten for 10 ticks, die
+        if self.__starveTick >= 10 or self.__energy < 0:
             self.__world.delThing(self)
-        else:
-            self.tryToMove()
+            return
+
+        self.tryToMove()
+
+        if self.__energy < 0:
+            self.__world.delThing(self)
+            return
 
     def tryToEat(self):
         offsetList = [(-1,1), (0,1) ,(1,1),
@@ -313,8 +328,9 @@ class Bear:
             randomPrey = adjPrey[random.randrange(len(adjPrey))]
             preyX = randomPrey.getX()
             preyY = randomPrey.getY()
-
+            self.__energy -= 5  #eating costs energy
             self.__world.delThing(randomPrey)  #delete the Fish
+            self.__energy += 20  #eating gains energy
             self.move(preyX, preyY)            #move to the Fishs location
             self.__starveTick = 0
         else:

@@ -1,5 +1,5 @@
-from animatedSS import createSSandAnimate
+##from animatedSS import createSSandAnimate
 
 
-if __name__ == "__main__":
-    createSSandAnimate()
+#if __name__ == "__main__":
+    #createSSandAnimate()
