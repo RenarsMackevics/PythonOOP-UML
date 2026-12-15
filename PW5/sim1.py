@@ -93,6 +93,12 @@ class World:
 
     def freezeWorld(self):
         self.__wScreen.exitonclick()
+        
+    def getBearCount(self):
+        return sum(1 for thing in self.__thingList if isinstance(thing, Bear))
+
+    def getFishCount(self):
+        return sum(1 for thing in self.__thingList if isinstance(thing, Fish))    
 
 class Fish:
     def __init__(self):
