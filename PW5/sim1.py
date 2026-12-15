@@ -327,7 +327,7 @@ def mainSimulation():
     worldWidth = 50
     worldHeight = 25
 
-    fishPopulation = []
+    FishPopulation = []
     BearPopulation = []
 
 
@@ -355,8 +355,8 @@ def mainSimulation():
         myWorld.addThing(newBear, x, y)
 
 
-    fishPopulation.append(myWorld.getFishCount())
-    bearPopulation.append(myWorld.getBearCount())
+    FishPopulation.append(myWorld.getFishCount())
+    BearPopulation.append(myWorld.getBearCount())
 
 
 
@@ -364,18 +364,19 @@ def mainSimulation():
         myWorld.liveALittle()
 
 
-        fishPopulation.append(myWorld.getFishCount())
-        bearPopulation.append(myWorld.getBearCount())
+
+        FishPopulation.append(myWorld.getFishCount())
+        BearPopulation.append(myWorld.getBearCount())
 
     file_path = os.path.join(os.path.dirname(__file__), "population_data.csv")
 
     with open(file_path, mode='w', newline='') as file:
         writer = csv.writer(file)
         writer.writerow(["Tick", "Fish Population", "Bear Population"])
-        for i in range(len(fishPopulation)):
-            writer.writerow([i, fishPopulation[i], bearPopulation[i]])
+        for i in range(len(FishPopulation)):
+            writer.writerow([i, FishPopulation[i], BearPopulation[i]])
 
-            
+
 
 
         
