@@ -1,3 +1,4 @@
+import os
 import turtle
 import random
 
@@ -18,8 +19,12 @@ class World:
         self.__wScreen = turtle.Screen()
         self.__wScreen.setworldcoordinates(0, 0, self.__maxX - 1, 
                                            self.__maxY - 1)
-        self.__wScreen.addshape("Bear.gif")
-        self.__wScreen.addshape("Fish.gif")
+        
+
+        bear_image_path = os.path.join(os.path.dirname(__file__), "Bear.gif")
+        fish_image_path = os.path.join(os.path.dirname(__file__), "Fish.gif")
+        self.__wScreen.addshape("Bear.gif", bear_image_path)
+        self.__wScreen.addshape("Fish.gif", fish_image_path)
         self.__wTurtle.hideturtle()
         
     def draw(self):
