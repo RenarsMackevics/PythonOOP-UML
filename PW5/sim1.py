@@ -1,6 +1,7 @@
 import os
 import turtle
 import random
+import csv
 
 class World:
     def __init__(self, mX, mY):
@@ -93,7 +94,7 @@ class World:
 
     def freezeWorld(self):
         self.__wScreen.exitonclick()
-        
+
     def getBearCount(self):
         return sum(1 for thing in self.__thingList if isinstance(thing, Bear))
 
@@ -325,6 +326,11 @@ def mainSimulation():
     worldLifeTime = 2500
     worldWidth = 50
     worldHeight = 25
+
+    fishPopulation = []
+    BearPopulation = []
+
+
  
 
     myWorld = World(worldWidth, worldHeight)
@@ -348,7 +354,30 @@ def mainSimulation():
             y = random.randrange(myWorld.getMaxY())
         myWorld.addThing(newBear, x, y)
 
+
+    fishPopulation.append(myWorld.getFishCount())
+    bearPopulation.append(myWorld.getBearCount())
+
+
+
     for i in range(worldLifeTime):
         myWorld.liveALittle()
+
+
+        fishPopulation.append(myWorld.getFishCount())
+        bearPopulation.append(myWorld.getBearCount())
+
+    file_path = os.path.join(os.path.dirname(__file__), "population_data.csv")
+
+    with open(file_path, mode='w', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow(["Tick", "Fish Population", "Bear Population"])
+        for i in range(len(fishPopulation)):
+            writer.writerow([i, fishPopulation[i], bearPopulation[i]])
+
+            
+
+
+        
 
     myWorld.freezeWorld()
